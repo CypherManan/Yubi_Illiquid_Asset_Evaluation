@@ -154,3 +154,11 @@ def generate(seed: int, out_dir: str, p: SynthParams = SynthParams()) -> dict:
             w.writerow([f"B{bi[k]:05d}", dates[ti[k]].isoformat(), f"{y[k]:.8f}"])
     return {"observations": obs_path, "curve": curve_path, "truth": truth_path,
             "rows": int(len(ti)), "masked": int(masked_row.sum())}
+
+
+def params_for(n_bonds: int) -> SynthParams:
+    """Default market scaled to n_bonds (issuer count fixed at the default for the default size)."""
+    if n_bonds == SynthParams().n_bonds:
+        return SynthParams()
+    from dataclasses import replace
+    return replace(SynthParams(), n_bonds=n_bonds, n_issuers=max(50, n_bonds // 7))

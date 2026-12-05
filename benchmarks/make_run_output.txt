@@ -1,0 +1,43 @@
+python -W ignore -m illiq run --seed 42 --out out/
+
+==============================================================================
+ILLIQUID BOND VALUATION  -  calibration report
+==============================================================================
+config=488a44d231e3 seed=42 rows=30816 train/calib/test/stress={'train': 16415, 'calib': 5226, 'test': 5461, 'stress': 3714}
+
+[TEST] conformal (static)  n=5461 (cold/masked=889)   MAE=31.5bp RMSE=41.7bp bias=+7.7bp
+  nominal  empirical  Wilson95%        MPIW(bp)  IntervalScore  worst-cell-gap
+     0.80      0.754  [0.742,0.765]      89.5          142.6           0.084
+     0.90      0.893  [0.885,0.901]     124.7          171.5           0.055
+     0.95      0.956  [0.950,0.961]     159.9          204.9           0.026
+
+[TEST] conformal + ACI  n=5461 (cold/masked=889)   MAE=31.5bp RMSE=41.7bp bias=+7.7bp
+  nominal  empirical  Wilson95%        MPIW(bp)  IntervalScore  worst-cell-gap
+     0.80      0.777  [0.766,0.788]      94.1          141.9           0.053
+     0.90      0.898  [0.889,0.905]     126.6          171.6           0.046
+     0.95      0.955  [0.949,0.960]     159.2          204.7           0.026
+
+[STRESS] conformal (static)  n=3714 (cold/masked=576)   MAE=65.4bp RMSE=85.5bp bias=-2.0bp
+  nominal  empirical  Wilson95%        MPIW(bp)  IntervalScore  worst-cell-gap
+     0.80      0.428  [0.412,0.444]      91.4          389.5           0.413
+     0.90      0.573  [0.557,0.589]     127.3          546.1           0.393
+     0.95      0.687  [0.672,0.702]     163.0          744.3           0.336
+
+[STRESS] conformal + ACI  n=3714 (cold/masked=576)   MAE=65.4bp RMSE=85.5bp bias=-2.0bp
+  nominal  empirical  Wilson95%        MPIW(bp)  IntervalScore  worst-cell-gap
+     0.80      0.596  [0.580,0.612]     132.9          338.7           0.262
+     0.90      0.774  [0.761,0.788]     205.6          436.4           0.183
+     0.95      0.882  [0.871,0.892]     296.4          567.4           0.100
+
+INVARIANT CHECKS
+  [PASS] lo <= point <= hi (spread space) 
+  [PASS] price lo <= clean point <= hi 
+  [PASS] nesting 80 ⊆ 90 ⊆ 95 
+  [PASS] nesting in price space 
+  [PASS] finite outputs unless INSUFFICIENT_CALIB 
+  [PASS] prices >= 0, lower bound >= 0 
+  [PASS] yield interval brackets point yield 
+  [PASS] price-map exactness: price coverage == spread coverage 0.7638 vs 0.7638
+
+runtime: {'load_s': 0.31, 'features_s': 0.05, 'fit_s': 8.26, 'calibrate_s': 2.38, 'evaluate_s': 7.3, 'pricing_s': 0.91}
+total wall-clock: 19.6s

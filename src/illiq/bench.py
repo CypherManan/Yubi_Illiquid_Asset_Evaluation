@@ -149,7 +149,7 @@ def main_part(a) -> int:
 
 def scale_part(a) -> int:
     cfg = Config(seed=a.seed)
-    p = replace(synth.SynthParams(), n_bonds=a.n_bonds, n_issuers=max(50, a.n_bonds // 7))
+    p = synth.params_for(a.n_bonds)
     with tempfile.TemporaryDirectory() as d:
         info = synth.generate(a.seed, d, p)
         tbl, cs, ty = _load(d)

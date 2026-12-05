@@ -68,7 +68,7 @@ def _run_core(obs, curve, truth, out, cfg: Config, extra_report: dict | None = N
 def cmd_run(a) -> int:
     cfg = Config(seed=a.seed)
     t0 = time.perf_counter()
-    params = replace(synth.SynthParams(), n_bonds=a.n_bonds, n_issuers=max(50, a.n_bonds // 7))
+    params = synth.params_for(a.n_bonds)
     info = synth.generate(a.seed, os.path.join(a.out, "data"), params)
     gen_s = time.perf_counter() - t0
     d = os.path.join(a.out, "data")
